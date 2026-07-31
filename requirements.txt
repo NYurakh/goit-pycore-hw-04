@@ -1,1 +1,3 @@
 colorama==0.4.6
+## I created this file as we work with virtual environments and to ensure that all dependencies are installed correctly.
+## we cannot push the .venv file to GitHub, so we use this file to install the dependencies in a new virtual environment.
