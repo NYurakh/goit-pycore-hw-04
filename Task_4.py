@@ -34,7 +34,7 @@ def add_contact(args, contacts):
     else:
         contacts[name] = phone
 
-    return "Contact added successfully."
+    return "Contact added."
 
 
 def change_contact(args, contacts):
@@ -77,6 +77,23 @@ def show_all(args, contacts):
 
     return "\n".join(f"{name}: {phone}" for name, phone in contacts.items())
 
+def hello_command(args):
+    """Handle hello command."""
+    if args:
+        return "Invalid command. Use: hello"
+
+    return "How can I help you?"
+
+def close_command(args):
+    """Handles close command"""
+    if args:
+        return "Invalid command. Use: close or exit"
+
+    return "Good bye!"
+
+def invalid_command():
+    """Return a message for an unknown command."""
+    return "Invalid command."
 
 def main():
     """Run the assistant bot loop."""
@@ -89,33 +106,22 @@ def main():
         user_input = input("Enter a command: ")
         command, *args = parse_input(user_input)
 
-        if command in ["close", "exit"]:
-            if args:
-                print("Invalid command.")
-                continue
-
-            print("Good bye!")
-            break
-
+        if command in ("close", "exit"):
+            print(close_command(args))
+            if not args:
+                break
         elif command == "hello":
-            if args:
-                print("Invalid command.")
-            else:
-                print("How can I help you?")
+            print(hello_command(args))
         elif command == "add":
             print(add_contact(args, contacts))
-
         elif command == "change":
             print(change_contact(args, contacts))
-
         elif command == "phone":
             print(show_phone(args, contacts))
-
         elif command == "all":
-            print(show_all(args, contacts))
-
+            print(show_all(args, contacts)) 
         else:
-            print("Invalid command.")
+            print(invalid_command())
 
 
 if __name__ == "__main__":
